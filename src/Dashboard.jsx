@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { 
   Beer, LayoutDashboard, Package, ShoppingCart, 
-  LogOut, Box, AlertTriangle, ArrowDownUp, TrendingUp, Clock, Store, BarChart3, CalendarDays, CalendarRange, CalendarClock, Truck
+  LogOut, Box, AlertTriangle, ArrowDownUp, TrendingUp, Clock, Store, BarChart3, CalendarDays, CalendarRange, CalendarClock, Truck,Users
 } from 'lucide-react';
 import Productos from './Productos';
 import Entradas from './Entradas';
 import Ventas from './Ventas';
 import Informes from './Informes';
+import Usuarios from './Usuarios';
 
 const formatCurrency = (value) => {
   const numericValue = Number(value);
@@ -348,30 +349,30 @@ export default function Dashboard({ onLogout }) {
   const resumenAnual = useMemo(() => resumenPeriodo(informesAnio), [informesAnio]);
 
   const productosActivos = useMemo(() => productos.filter((producto) => producto.is_active !== false), [productos]);
-  const productosDisponiblesCliente = useMemo(
+  const productosDisponiblesEmpleado = useMemo(
     () => productosActivos.filter((producto) => {
       const stock = getProductStock(producto, stockCalculadoPorProducto);
       return stock === null || stock > 0;
     }),
     [productosActivos, stockCalculadoPorProducto]
   );
-  const categoriasCliente = useMemo(
-    () => [...new Set(productosDisponiblesCliente.map((producto) => getProductCategory(producto)))],
-    [productosDisponiblesCliente]
+  const categoriasEmpleado = useMemo(
+    () => [...new Set(productosDisponiblesEmpleado.map((producto) => getProductCategory(producto)))],
+    [productosDisponiblesEmpleado]
   );
-  const preciosCliente = useMemo(
-    () => productosDisponiblesCliente
+  const preciosEmpleado = useMemo(
+    () => productosDisponiblesEmpleado
       .map((producto) => getProductPrice(producto))
       .filter((precio) => precio !== null),
-    [productosDisponiblesCliente]
+    [productosDisponiblesEmpleado]
   );
-  const precioMinimoCliente = preciosCliente.length > 0 ? Math.min(...preciosCliente) : null;
-  const precioMaximoCliente = preciosCliente.length > 0 ? Math.max(...preciosCliente) : null;
-  const destacadosCliente = useMemo(
-    () => [...productosDisponiblesCliente]
+  const precioMinimoEmpleado = preciosEmpleado.length > 0 ? Math.min(...preciosEmpleado) : null;
+  const precioMaximoEmpleado = preciosEmpleado.length > 0 ? Math.max(...preciosEmpleado) : null;
+  const destacadosEmpleado = useMemo(
+    () => [...productosDisponiblesEmpleado]
       .sort((a, b) => (getProductStock(b, stockCalculadoPorProducto) ?? 0) - (getProductStock(a, stockCalculadoPorProducto) ?? 0))
       .slice(0, 6),
-    [productosDisponiblesCliente, stockCalculadoPorProducto]
+    [productosDisponiblesEmpleado, stockCalculadoPorProducto]
   );
   const totalProductos = productosActivos.length;
   const productosConStock = useMemo(() => productosActivos.map((producto) => ({
@@ -476,7 +477,7 @@ export default function Dashboard({ onLogout }) {
   const VistaResumenEmpleado = () => (
     <>
       <header className="main-header">
-        <h1>Bienvenido, Cliente</h1>
+        <h1>Bienvenido, Empleado</h1>
         <p>Explora el catálogo y realiza tus compras</p>
       </header>
 
@@ -491,12 +492,12 @@ export default function Dashboard({ onLogout }) {
               <Store size={36} color="#D97706" />
               <div>
                 <h2>Tu tienda esta lista</h2>
-                <p>{productosDisponiblesCliente.length} productos disponibles para compra inmediata.</p>
+                <p>{productosDisponiblesEmpleado.length} productos disponibles para compra inmediata.</p>
               </div>
             </div>
             <div className="customer-hero-actions">
               <button className="primary-button" onClick={() => setSeccionActual('ventas')}>
-                <ShoppingCart size={18} /> Ir a Comprar
+                <ShoppingCart size={18} /> Ir a Ventas
               </button>
               <button className="secondary-button" onClick={() => setSeccionActual('productos')}>
                 <Package size={18} /> Ver Catalogo
@@ -510,7 +511,7 @@ export default function Dashboard({ onLogout }) {
                 <h3>Productos Disponibles</h3>
                 <div className="icon-box orange-light"><Box size={18} color="#D97706" /></div>
               </div>
-              <h2>{productosDisponiblesCliente.length}</h2>
+              <h2>{productosDisponiblesEmpleado.length}</h2>
               <p className="metric-desc">listos para enviar</p>
             </div>
             <div className="metric-card">
@@ -518,7 +519,7 @@ export default function Dashboard({ onLogout }) {
                 <h3>Categorias</h3>
                 <div className="icon-box brown-light"><Package size={18} color="#8B5A2B" /></div>
               </div>
-              <h2>{categoriasCliente.length}</h2>
+              <h2>{categoriasEmpleado.length}</h2>
               <p className="metric-desc">estilos para todos los gustos</p>
             </div>
             <div className="metric-card">
@@ -526,7 +527,7 @@ export default function Dashboard({ onLogout }) {
                 <h3>Rango de Precios</h3>
                 <div className="icon-box red-light"><TrendingUp size={18} color="#EF4444" /></div>
               </div>
-              <h2>{precioMinimoCliente === null ? 'N/D' : `${formatCurrency(precioMinimoCliente)} - ${formatCurrency(precioMaximoCliente)}`}</h2>
+              <h2>{precioMinimoEmpleado === null ? 'N/D' : `${formatCurrency(precioMinimoEmpleado)} - ${formatCurrency(precioMaximoEmpleado)}`}</h2>
               <p className="metric-desc">precios actualizados</p>
             </div>
           </div>
@@ -536,9 +537,9 @@ export default function Dashboard({ onLogout }) {
               <ShoppingCart size={20} color="#D97706" />
               <h3>Destacados para Hoy</h3>
             </div>
-            {destacadosCliente.length > 0 ? (
+            {destacadosEmpleado.length > 0 ? (
               <div className="customer-products-grid">
-                {destacadosCliente.map((producto) => (
+                {destacadosEmpleado.map((producto) => (
                   <article key={producto.id} className="customer-product-card">
                     <h4>{getProductName(producto)}</h4>
                     <p className="customer-product-category">{getProductCategory(producto)}</p>
@@ -578,20 +579,31 @@ export default function Dashboard({ onLogout }) {
           <button className={`nav-item ${seccionActual === 'resumen' ? 'active' : ''}`} onClick={() => setSeccionActual('resumen')}>
             <LayoutDashboard size={20} /> {esAdmin ? 'Dashboard' : 'Inicio'}
           </button>
+          
           <button className={`nav-item ${seccionActual === 'productos' ? 'active' : ''}`} onClick={() => setSeccionActual('productos')}>
             <Package size={20} /> {esAdmin ? 'Productos' : 'Catalogo'}
           </button>
+          
           {esAdmin && (
             <button className={`nav-item ${seccionActual === 'entradas' ? 'active' : ''}`} onClick={() => setSeccionActual('entradas')}>
               <Truck size={20} /> Ingresos de Stock
             </button>
           )}
+          
           <button className={`nav-item ${seccionActual === 'ventas' ? 'active' : ''}`} onClick={() => setSeccionActual('ventas')}>
-            <ShoppingCart size={20} /> {esAdmin ? 'Ventas' : 'Comprar'}
+            <ShoppingCart size={20} /> {esAdmin ? 'Ventas' : 'Ventas'}
           </button>
+          
           {esAdmin && (
             <button className={`nav-item ${seccionActual === 'informes' ? 'active' : ''}`} onClick={() => setSeccionActual('informes')}>
               <BarChart3 size={20} /> Informes
+            </button>
+          )}
+
+          {/* NUEVO BOTÓN DE USUARIOS (Solo Admin) */}
+          {esAdmin && (
+            <button className={`nav-item ${seccionActual === 'usuarios' ? 'active' : ''}`} onClick={() => setSeccionActual('usuarios')}>
+              <Users size={20} /> Usuarios
             </button>
           )}
         </nav>
@@ -601,7 +613,7 @@ export default function Dashboard({ onLogout }) {
             <div className="avatar">U</div>
             <div className="user-info">
               <p className="user-name">Usuario</p>
-              <p className="user-role">{esAdmin ? 'Administrador' : 'Cliente'}</p>
+              <p className="user-role">{esAdmin ? 'Administrador' : 'Empleado'}</p>
             </div>
           </div>
           <button onClick={onLogout} className="logout-btn">
@@ -616,6 +628,7 @@ export default function Dashboard({ onLogout }) {
         {seccionActual === 'entradas' && <Entradas />}
         {seccionActual === 'ventas' && <Ventas rol={rol} />}
         {seccionActual === 'informes' && esAdmin && <Informes informes={informes} informesDia={informesDia} informesMes={informesMes} informesAnio={informesAnio} cargandoInformes={cargandoInformes} errorInformes={errorInformes} />}
+        {seccionActual === 'usuarios' && <Usuarios />}
       </main>
     </div>
   );

@@ -116,7 +116,7 @@ export default function Ventas({ rol: rolProp }) {
     // Cambiamos la observación dependiendo de quién lo haga
     const observacion = esAdmin
       ? 'Venta registrada por administrador' 
-      : 'Compra realizada por cliente en plataforma';
+      : 'Venta realizada por Empleado en plataforma';
 
     try {
       const response = await fetch('https://beerx.onrender.com/inventario/api/movimientos/', {
@@ -132,7 +132,7 @@ export default function Ventas({ rol: rolProp }) {
 
       if (response.ok) {
         // Mensaje dinámico
-        alert(esAdmin ? '¡Venta registrada con éxito!' : '¡Compra realizada con éxito! Tu pedido está en proceso.');
+        alert(esAdmin ? '¡Venta registrada con éxito!' : '¡Venta realizada con éxito! Tu pedido está en proceso.');
         setProductoSeleccionado('');
         setCantidad('');
         window.dispatchEvent(new CustomEvent('beerx:data-updated'));
@@ -151,7 +151,7 @@ export default function Ventas({ rol: rolProp }) {
       <div className="view-header">
         <div>
           {/* TÍTULOS DINÁMICOS */}
-          <h1>{esAdmin ? 'Registrar Venta' : 'Realizar Compra'}</h1>
+          <h1>{esAdmin ? 'Registrar Venta' : 'Realizar Venta'}</h1>
           <p style={{ color: '#6B7280', marginTop: '4px' }}>
             {esAdmin ? 'Descuenta productos del inventario' : 'Selecciona tu bebida y la cantidad que deseas llevar'}
           </p>
@@ -227,7 +227,7 @@ export default function Ventas({ rol: rolProp }) {
 
             <button type="submit" className="primary-button purchase-submit-btn" disabled={loading || !productoSeleccionado || cantidadNumerica <= 0}>
               <ShoppingCart size={18} />
-              {loading ? 'Procesando...' : (esAdmin ? 'Confirmar Venta' : 'Finalizar Compra')}
+              {loading ? 'Procesando...' : (esAdmin ? 'Confirmar Venta' : 'Finalizar Venta')}
             </button>
           </form>
         </div>
@@ -235,7 +235,7 @@ export default function Ventas({ rol: rolProp }) {
         <aside className="purchase-catalog-card">
           <div className="purchase-catalog-title">
             <Package size={18} />
-            <h3>Disponibles para Comprar</h3>
+            <h3>Disponibles para Vender</h3>
           </div>
           {productosDisponibles.length > 0 ? (
             <div className="purchase-product-list">

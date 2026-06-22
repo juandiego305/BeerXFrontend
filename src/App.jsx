@@ -142,8 +142,8 @@ function App() {
             </div>
             <button type="submit" className="primary-button" disabled={loading} style={{ opacity: loading ? 0.7 : 1 }}>
               {loading
-                ? (loginEsAdmin ? 'Entrando como Admin...' : 'Entrando como Cliente...')
-                : (loginEsAdmin ? 'Entrar como Admin' : 'Entrar como Cliente')}
+                ? (loginEsAdmin ? 'Entrando como Admin...' : 'Entrando como Empleado...')
+                : (loginEsAdmin ? 'Entrar como Admin' : 'Entrar como Empleado')}
             </button>
             <div className="divider"></div>
             <button type="button" className="secondary-button" onClick={() => { setVistaActual('registro'); setError(null); }}>
